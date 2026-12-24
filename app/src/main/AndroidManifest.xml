@@ -71,13 +71,13 @@
         <activity
             android:name=".share.ShareActivity"
             android:exported="true"
-            android:label="@string/app_name"
+            android:label="@string/share_label"
             android:theme="@style/Theme.QuickTube.Share"
             android:excludeFromRecents="true"
             android:taskAffinity="com.edureminder.quicktube.share"
             android:launchMode="singleTask"
             android:noHistory="false">
-            <intent-filter android:label="@string/app_name">
+            <intent-filter android:label="@string/share_label">
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
