@@ -1,5 +1,4 @@
-# YouTube CrowMax ProGuard Rules
+# Add project specific ProGuard rules here.
+-keepattributes Signature
 -keepattributes *Annotation*
 -keep class com.crowmax.youtubecrowmax.** { *; }
--dontwarn okhttp3.**
--dontwarn org.jsoup.**

@@ -1,39 +1,48 @@
 package com.crowmax.youtubecrowmax.ui.theme
 
-import android.app.Activity
+import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.platform.LocalView
-import androidx.core.view.WindowCompat
+import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Color(0xFFFF0000),
-    secondary = Color(0xFF282828),
-    tertiary = Color(0xFF1A1A1A),
-    background = Color(0xFF0F0F0F),
-    surface = Color(0xFF1A1A1A),
+    primary = Color(0xFFFF1744),
     onPrimary = Color.White,
+    primaryContainer = Color(0xFFB71C1C),
+    onPrimaryContainer = Color(0xFFFFCDD2),
+    secondary = Color(0xFF212121),
     onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color.White,
-    onSurface = Color.White
+    secondaryContainer = Color(0xFF424242),
+    onSecondaryContainer = Color(0xFFBDBDBD),
+    background = Color(0xFF121212),
+    onBackground = Color(0xFFE0E0E0),
+    surface = Color(0xFF1E1E1E),
+    onSurface = Color(0xFFE0E0E0),
+    surfaceVariant = Color(0xFF2C2C2C),
+    onSurfaceVariant = Color(0xFFBDBDBD),
+    error = Color(0xFFCF6679),
+    onError = Color.Black
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Color(0xFFCC0000),
-    secondary = Color(0xFFF5F5F5),
-    tertiary = Color(0xFFE0E0E0),
-    background = Color(0xFFFFFFFF),
-    surface = Color(0xFFF8F8F8),
+    primary = Color(0xFFD32F2F),
     onPrimary = Color.White,
-    onSecondary = Color.Black,
-    onTertiary = Color.Black,
-    onBackground = Color.Black,
-    onSurface = Color.Black
+    primaryContainer = Color(0xFFFFCDD2),
+    onPrimaryContainer = Color(0xFFB71C1C),
+    secondary = Color(0xFF616161),
+    onSecondary = Color.White,
+    secondaryContainer = Color(0xFFE0E0E0),
+    onSecondaryContainer = Color(0xFF212121),
+    background = Color(0xFFFAFAFA),
+    onBackground = Color(0xFF212121),
+    surface = Color.White,
+    onSurface = Color(0xFF212121),
+    surfaceVariant = Color(0xFFF5F5F5),
+    onSurfaceVariant = Color(0xFF616161),
+    error = Color(0xFFB00020),
+    onError = Color.White
 )
 
 @Composable
@@ -42,13 +51,9 @@ fun YouTubeCrowMaxTheme(
     content: @Composable () -> Unit
 ) {
     val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
-    val view = LocalView.current
-    if (!view.isInEditMode) {
-        SideEffect {
-            val window = (view.context as Activity).window
-            window.statusBarColor = colorScheme.background.toArgb()
-            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !darkTheme
-        }
-    }
-    MaterialTheme(colorScheme = colorScheme, content = content)
+    MaterialTheme(
+        colorScheme = colorScheme,
+        typography = Typography(),
+        content = content
+    )
 }
