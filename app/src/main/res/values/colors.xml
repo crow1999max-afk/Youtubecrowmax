@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#D32F2F</color>
-    <color name="ic_launcher_foreground">#FFFFFF</color>
+    <color name="qt_background">#FF0E1116</color>
+    <color name="qt_mint">#FF19D3B4</color>
+    <color name="qt_indigo">#FF6C8CFF</color>
 </resources>
